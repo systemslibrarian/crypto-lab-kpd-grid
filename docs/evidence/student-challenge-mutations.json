@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T11:34:16.587Z",
+  "recordedAt": "2027-01-01T17:38:24.196Z",
   "baselinePassed": 6,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-KVKP2eyH.js index-CEkwAXhA.js runtime-SFBn2LIv.js student-challenge-C0xXOz2E.js trials.worker-B-Gqx7Js.js",
-    "sha256": "87ed6c1e59d23e568cbbad3937f60899c9ae33e0e90c6a72acbaf12207628e26"
+    "file": "challenge-kit-KVKP2eyH.js index-DiavxuB9.js runtime-SFBn2LIv.js student-challenge-Di-hiJtF.js trials.worker-B-Gqx7Js.js",
+    "sha256": "12b75e1c5bda1a065f6c0ce9462ba1d87d5279cf379d212d039c31604fda2761"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The key predistribution Challenge the worked program wins exactly as predicted: blom-over always, blom-at never, eg-ring exactly when the link key was captured",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:14:53\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:14:53\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The key predistribution Challenge the control — a captured node’s own key — never wins"
@@ -32,8 +32,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-P9oD2rr1.js runtime-SFBn2LIv.js student-challenge-CE8jchXs.js trials.worker-B-Gqx7Js.js",
-        "sha256": "088a5412d93e080ad0b628d28563765aaff0f8412c2f817d77b5b0857d301bd3"
+        "file": "challenge-kit-KVKP2eyH.js index-GChsQvE5.js runtime-SFBn2LIv.js student-challenge-B7rOTWtp.js trials.worker-B-Gqx7Js.js",
+        "sha256": "080eef7ea6ab9fa1b8b2964bfb18c4e1397581403c3d666f4a9eba29ac4f3f38"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,14 +45,14 @@
       "name": "a second capture allowed",
       "owner": "The key predistribution Challenge fails closed: arguments to capture, a second capture, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:65:44\n    at process.processTicksAndReject"
+        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:65:44\n    at process.processTicksAndReject"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-D6kka9U_.js runtime-SFBn2LIv.js student-challenge-D7ua2Cf-.js trials.worker-B-Gqx7Js.js",
-        "sha256": "b83b86eaec4a4cc1404ca590c1a01214215809462652243653550c3d89b0c039"
+        "file": "challenge-kit-KVKP2eyH.js index-DJ9y6tZr.js runtime-SFBn2LIv.js student-challenge-DuQYW4o5.js trials.worker-B-Gqx7Js.js",
+        "sha256": "1b0c9dc73df7f8b036c211c174a315e4f02933eab718ad6cf4db2463dc49a228"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -64,14 +64,14 @@
       "name": "an argument to capture accepted",
       "owner": "The key predistribution Challenge fails closed: arguments to capture, a second capture, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:58:43\n    at process.processTicksAndReject"
+        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:58:43\n    at process.processTicksAndReject"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-BNb1QI2m.js runtime-SFBn2LIv.js student-challenge-DjV_55tT.js trials.worker-B-Gqx7Js.js",
-        "sha256": "6ef4dbfee1a1f821666dc36adaed26546ec24e2b8ee30a6d76742ec588855538"
+        "file": "challenge-kit-KVKP2eyH.js index-B0nZgf4J.js runtime-SFBn2LIv.js student-challenge-BX-LlvpY.js trials.worker-B-Gqx7Js.js",
+        "sha256": "f129caa7829ed2acb1b5fffe864a6f6cbb7fbd9d8b577f7dc5db4a2960ecdd4c"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -83,7 +83,7 @@
       "name": "one node too many captured",
       "owner": "The key predistribution Challenge the worked program wins exactly as predicted: blom-over always, blom-at never, eg-ring exactly when the link key was captured",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:15:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:15:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The key predistribution Challenge the view: public identifiers, exactly the captured columns or rings, and two uncaptured targets"
@@ -91,8 +91,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-DShTmTnG.js runtime-SFBn2LIv.js student-challenge-HhMSzxH5.js trials.worker-B-Gqx7Js.js",
-        "sha256": "bdfd630b065b23473387b22e0a571bd4ddedbbca529f7eaec450944a17a2f9d6"
+        "file": "challenge-kit-KVKP2eyH.js index-BfF6cU6u.js runtime-SFBn2LIv.js student-challenge-CUyjga7D.js trials.worker-B-Gqx7Js.js",
+        "sha256": "3f5170dcdd5da42fe004ea677ece2f83343f198f36171fd5306b6da8efe69bb5"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -104,7 +104,7 @@
       "name": "the target is a captured node",
       "owner": "The key predistribution Challenge the view: public identifiers, exactly the captured columns or rings, and two uncaptured targets",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:43:61\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:43:61\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js"
       ],
       "otherFailures": [
         "The key predistribution Challenge the control — a captured node’s own key — never wins"
@@ -112,8 +112,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-Cl70Ae6M.js runtime-SFBn2LIv.js student-challenge-CPZIOSXk.js trials.worker-B-Gqx7Js.js",
-        "sha256": "010491a8742632c4c079bc0d6e500a07f4aaa7c79b88575c98e413cb525d6544"
+        "file": "challenge-kit-KVKP2eyH.js index-1eYMSycO.js runtime-SFBn2LIv.js student-challenge-jsI4C-_C.js trials.worker-B-Gqx7Js.js",
+        "sha256": "54d64c63587179a93ed3d5fec6b2aeeda29f697d75d6119d813260c2fc50137f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -125,14 +125,14 @@
       "name": "the ring link key is not the smallest shared key",
       "owner": "The key predistribution Challenge the worked program wins exactly as predicted: blom-over always, blom-at never, eg-ring exactly when the link key was captured",
       "failureMessages": [
-        "AssertionError: seed 1: expected false to be true // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:25:67\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: seed 1: expected false to be true // Object.is equality\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:25:67\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-C26FX8W1.js runtime-SFBn2LIv.js student-challenge-C7vb_9s_.js trials.worker-B-Gqx7Js.js",
-        "sha256": "859b4e82cf01ca11a68f6713c3b388c90cc38745791fa28467644c1317910bb4"
+        "file": "challenge-kit-KVKP2eyH.js index-D6Wjx16f.js runtime-SFBn2LIv.js student-challenge-BvrXqn_F.js trials.worker-B-Gqx7Js.js",
+        "sha256": "c3e906620f06f82c60537a3cfdf348c6a6381582d2dafb740b73c4b55e5a6fdb"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -144,14 +144,14 @@
       "name": "forgotten sticky failure",
       "owner": "The key predistribution Challenge fails closed: arguments to capture, a second capture, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:59:42\n    at process.processTicksAndReject"
+        "Error: promise resolved \"{ scheme: 'blom', p: 2147483647, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:59:42\n    at process.processTicksAndReject"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-B7-vD34Y.js runtime-SFBn2LIv.js student-challenge-ClLwpExz.js trials.worker-B-Gqx7Js.js",
-        "sha256": "902b2ed1d0b18670996dc265e188b9b2c343fe27d21b8f23b1872d65fe0159f9"
+        "file": "challenge-kit-KVKP2eyH.js index-BEIm9kTx.js runtime-SFBn2LIv.js student-challenge-C6-SusN0.js trials.worker-B-Gqx7Js.js",
+        "sha256": "23e7e38c68dc620836bf1fc3bf2493e9d5a3d1b3b1667a74c037719dc27950d1"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -163,14 +163,14 @@
       "name": "any answer accepted",
       "owner": "The key predistribution Challenge fails closed: arguments to capture, a second capture, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:72:43\n    at process.processTicksAndRejections (node:internal"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:72:43\n    at process.processTicksAndRejections (node:internal"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-DE8aFPHx.js runtime-SFBn2LIv.js student-challenge-DB1R5jMm.js trials.worker-B-Gqx7Js.js",
-        "sha256": "ddea4326da8141ab828090ab9900b9e0e233bd305f2d7951a34fe03c57a6aaeb"
+        "file": "challenge-kit-KVKP2eyH.js index-CO6mFfbD.js runtime-SFBn2LIv.js student-challenge-6Oqt8LU_.js trials.worker-B-Gqx7Js.js",
+        "sha256": "853bc14a1c7daacda5c033c52ca4a38899574684a48a818940a5b5df753fd0ab"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -182,14 +182,14 @@
       "name": "answer before a capture accepted",
       "owner": "The key predistribution Challenge fails closed: arguments to capture, a second capture, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:68:43\n    at process.processTicksAndRejections (node:internal"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1696:22)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:68:43\n    at process.processTicksAndRejections (node:internal"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-C4WIKHpB.js runtime-SFBn2LIv.js student-challenge-DHndHWrg.js trials.worker-B-Gqx7Js.js",
-        "sha256": "3c0f9664607dbdf395260bc5e1fd959a4660e50686016e9d0899a911efdf10b8"
+        "file": "challenge-kit-KVKP2eyH.js index-BjNSC4ip.js runtime-SFBn2LIv.js student-challenge-B-qbrER1.js trials.worker-B-Gqx7Js.js",
+        "sha256": "463332492ceb0c1771064817884aab002b4bf5ca93079d2a9570a15f1dddb69b"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -201,14 +201,14 @@
       "name": "networks not from crypto randomness",
       "owner": "The key predistribution Challenge each game draws from crypto.getRandomValues by default, and a fresh game is a fresh network",
       "failureMessages": [
-        "AssertionError: expected \"getRandomValues\" to be called at least once\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1931:51)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1737:25)\n    at /tmp/kpd-grid-challenge-mutations-2roD9a/src/challenge/kpd-game.test.ts:83:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        "AssertionError: expected \"getRandomValues\" to be called at least once\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1931:51)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-kpd-grid/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-kpd-grid/node_modules/chai/index.js:1737:25)\n    at /tmp/kpd-grid-challenge-mutations-c2VAbL/src/challenge/kpd-game.test.ts:83:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-KVKP2eyH.js index-Ca1iZVKb.js runtime-SFBn2LIv.js student-challenge-B2-YZzjL.js trials.worker-B-Gqx7Js.js",
-        "sha256": "4df9388f3684b1e35042eaac2ae59fe6a329a15febe66b06d8a589a4e56720e6"
+        "file": "challenge-kit-KVKP2eyH.js index-PWK5sjeA.js runtime-SFBn2LIv.js student-challenge-Dg1Kq03U.js trials.worker-B-Gqx7Js.js",
+        "sha256": "6c195cdf5ba3e14f59c7ecca0b1a422491c6929d210731d375f0a6f910260da7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -219,8 +219,8 @@
   ],
   "restoredPassed": 6,
   "restoredBundle": {
-    "file": "challenge-kit-KVKP2eyH.js index-CEkwAXhA.js runtime-SFBn2LIv.js student-challenge-C0xXOz2E.js trials.worker-B-Gqx7Js.js",
-    "sha256": "87ed6c1e59d23e568cbbad3937f60899c9ae33e0e90c6a72acbaf12207628e26"
+    "file": "challenge-kit-KVKP2eyH.js index-DiavxuB9.js runtime-SFBn2LIv.js student-challenge-Di-hiJtF.js trials.worker-B-Gqx7Js.js",
+    "sha256": "12b75e1c5bda1a065f6c0ce9462ba1d87d5279cf379d212d039c31604fda2761"
   },
   "restored": true,
   "allKilled": true

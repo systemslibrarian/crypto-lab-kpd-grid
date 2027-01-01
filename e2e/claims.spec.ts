@@ -302,4 +302,65 @@ test.describe('displayed claims', () => {
     await expect(page.locator('#to-table tbody tr')).toHaveCount(d.points.length);
     await expect(page.locator('#to-table tr[data-x="20"]')).toHaveAttribute('data-blom-exposed', String(d.points.find((q) => q.x === 20)!.blomLinks));
   });
+
+  // ── Review 2027-01-01 ──────────────────────────────────────────────────────
+  test('review K1: equal slots reported in bits and bytes, recomputed here, with public identifiers apart and the limits of "equal memory" stated', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /The trade-off/);
+    const bits = (x: bigint): number => x.toString(2).length;
+    for (const [m, P] of [[50, 10_000], [20, 10_000], [75, 1000]] as const) {
+      await page.locator('#to-m').selectOption(String(m));
+      await page.locator('#to-P').selectOption(String(P));
+      const t = page.locator('#to-storage');
+      await expect(t).toHaveAttribute('data-m', String(m));
+      await expect(t).toHaveAttribute('data-P', String(P));
+      const idBits = bits(BigInt(P - 1));
+      const elBits = bits(2n ** 31n - 2n);
+      expect(elBits).toBe(31);
+      await expect(t).toHaveAttribute('data-eg-secret-bits', String(m * 128));
+      await expect(t).toHaveAttribute('data-eg-discovery-bits', String(m * idBits));
+      await expect(t).toHaveAttribute('data-blom-secret-bits', String(m * elBits));
+      await expect(t).toHaveAttribute('data-blom-at-key-bits', String(m * 128));
+      await expect(t.locator('tr[data-row="secret-bits"]')).toContainText(`${(m * 128).toLocaleString('en-US')} bits (${(m * 16).toLocaleString('en-US')} bytes)`);
+      await expect(t.locator('tr[data-row="secret-bits"]')).toContainText(`${(m * elBits).toLocaleString('en-US')} bits (${Math.ceil((m * elBits) / 8).toLocaleString('en-US')} bytes)`);
+      await expect(t.locator('tr[data-row="public"]')).toContainText(`${m} key identifiers × ${idBits} bits`);
+      await expect(t.locator('tr[data-row="link-key"]')).toContainText('31 bits');
+    }
+    const note = page.locator('#to-storage-note');
+    await expect(note).toContainText('Equal slots are not equal memory.');
+    await expect(note).toContainText('Equal counts do not mean equal energy, computation or assurance');
+  });
+
+  test('review K2: sharing probability, secure-link fraction and connectivity are named apart; the link-key rule and capture assumptions sit beside the curve', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Rings and neighbours/);
+    await expect(page.locator('#dp-stats')).toContainText('Secure-link fraction of radio neighbours, observed here');
+    await expect(page.locator('#dp-stats')).toContainText('Probability two rings share any key (formula)');
+    await expect(page.locator('#dp-stats')).toContainText('Connectivity: largest group joined by secure links');
+    await expect(page.locator('#dp-quantities')).toContainText('Three different quantities.');
+    await openTab(page, /Node capture/);
+    await expect(page.locator('#cp-kinds')).toContainText('links observed in the one deployed network');
+    await expect(page.locator('#cp-kinds')).toContainText('fresh, independent pairs');
+    await openTab(page, /The trade-off/);
+    const a = page.locator('#to-assumptions');
+    await expect(a).toContainText('the shared key with the smallest identifier');
+    await expect(a).toContainText('uniformly at random, independently of which links exist');
+    await expect(a).toContainText('links in one deployment share rings and are not independent');
+  });
+
+  test('review K3: the motivation is historical, not absolute; the Blom witness states its assumptions', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#panel-why .panel-intro')).not.toContainText('too weak for the public-key handshakes');
+    await expect(page.locator('#panel-why .panel-intro')).toContainText('Eschenauer and Gligor (2002) judged typical public-key cryptosystems impractical');
+    await expect(page.locator('#why-then-now')).toContainText('historical, resource-constrained designs');
+    await expect(page.locator('#why-then-now')).toContainText('authenticated key exchange');
+    await expect(page.locator('.cl-hero')).not.toContainText('too small for public-key handshakes');
+    await openTab(page, /Blom’s threshold/);
+    await page.locator('#bl-kat').click();
+    for (const s of [5, 9]) await page.locator(`#bl-cap-${s}`).check();
+    await expect(page.locator('#bl-out .verdict[data-verdict="threshold-holds"]')).toBeVisible();
+    await expect(page.locator('#bl-out')).toContainText('distinct public identifiers');
+    await expect(page.locator('#bl-out')).toContainText('drawn uniformly from the symmetric matrices over F_p');
+    await expect(page.locator('#bl-out')).toContainText('and nothing else about D');
+  });
 });

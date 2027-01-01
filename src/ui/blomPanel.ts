@@ -134,7 +134,7 @@ export function renderBlomPanel(root: HTMLElement): void {
         ok
           ? verdict('pass', `THRESHOLD HOLDS — ${x} of λ = ${n.lambda} captured: 0 of ${r.witnesses.length} keys between uncaptured nodes exposed. For each one the page built a change to D that every captured node would store identically and that moves the key through all ${n.p} values.`)
           : verdict('fail', `A LINK WAS NOT SHOWN TO BE HIDDEN — ${r.unresolved.length} link${r.unresolved.length === 1 ? '' : 's'} without a witness.`),
-        h('p', { class: 'help' }, 'Each row is a proof, not an estimate: D + τ·Δ stores exactly the same column at every captured node for every τ in F_p, and shifts the key by τ·c. Since D was drawn uniformly, the captured memory leaves the key uniform.'),
+        h('p', { class: 'help' }, 'Each row is a proof, not an estimate: D + τ·Δ stores exactly the same column at every captured node for every τ in F_p, and shifts the key by τ·c. Since D was drawn uniformly, the captured memory leaves the key uniform. The proof rests on three assumptions: distinct public identifiers (the page refuses duplicates), a secret D drawn uniformly from the symmetric matrices over F_p, and this capture model — the attacker learns the captured nodes’ stored columns and the public identifiers, and nothing else about D.'),
         witnessTable(r, n, capIds, 'bl-witness'),
         rawData('bl-raw', 'Blom: parameters, stored columns, the secret D, the captures and the attack as data', dataOf(n, r, null)),
       );

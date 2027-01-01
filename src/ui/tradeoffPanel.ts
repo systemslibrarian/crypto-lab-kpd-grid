@@ -2,6 +2,28 @@ import { shareProbability } from '../eg/pool';
 import type { TradeoffPoint, TradeoffResult } from '../stats/experiments';
 import { control, h, note, panelIntro, pct, rawData, select, selectWrap, threatModel, verdict } from './dom';
 import { runInWorker, type RunHandle } from './runner';
+import { bitsAndBytes, storageCompare, type StorageCompare } from '../stats/storage';
+
+const KEY_BITS = 128;
+
+/** Review K1: the slots compared in bits and bytes, public data kept separate. */
+function storageTable(s: StorageCompare): HTMLElement {
+  const rows: [string, string, string, string][] = [
+    ['secret', 'Secret values stored', `${s.m} pool keys`, `${s.m} field elements (λ + 1)`],
+    ['secret-bits', 'Secret storage', `${s.m} × ${s.keyBits} bits = ${bitsAndBytes(s.egSecretBits)}`, `${s.m} × ${s.blomElementBits} bits = ${bitsAndBytes(s.blomSecretBits)}`],
+    ['public', 'Public and key-discovery data', `${s.m} key identifiers × ${s.egIdBits} bits = ${bitsAndBytes(s.egDiscoveryBits)}, stored and broadcast in the clear`, `its own identifier, ${bitsAndBytes(s.blomPublicBits)}; a neighbour sends its identifier`],
+    ['link-key', 'Length of a link key', `${s.egLinkKeyBits} bits`, `${s.blomLinkKeyBits} bits — an element of F_p`],
+    ['at-key-length', `Secret storage with ${s.keyBits}-bit link keys`, bitsAndBytes(s.egSecretBits), `${bitsAndBytes(s.blomSecretBitsAtKeyLength)}, over a field of at least ${s.keyBits} bits`],
+    ['work', 'Work to get a link key', `merge two sorted identifier lists: at most ${s.egComparisons} comparisons`, `Horner’s rule: ${s.blomMultiplications} multiplications and ${s.blomMultiplications} additions mod p`],
+  ];
+  return h('div', { class: 'table-wrap', role: 'region', 'aria-label': 'What equal memory means in bits and bytes', tabindex: '0' },
+    h('table', { class: 'compare-table', id: 'to-storage', 'data-m': String(s.m), 'data-P': String(s.P), 'data-key-bits': String(s.keyBits), 'data-eg-secret-bits': String(s.egSecretBits), 'data-eg-discovery-bits': String(s.egDiscoveryBits), 'data-blom-secret-bits': String(s.blomSecretBits), 'data-blom-at-key-bits': String(s.blomSecretBitsAtKeyLength) },
+      h('caption', {}, `Equal slots, in bits and bytes: ${s.m} slots, pool of ${s.P.toLocaleString('en-US')} keys, F_p with p = 2^31 − 1, pool keys assumed ${s.keyBits} bits`),
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Random rings'), h('th', { scope: 'col' }, 'Blom'))),
+      h('tbody', {}, ...rows.map(([key, label, eg, blom]) => h('tr', { 'data-row': key }, h('th', { scope: 'row' }, label), h('td', {}, eg), h('td', {}, blom)))),
+    ),
+  );
+}
 
 const N = 100;
 const DEPLOYMENTS = 20;
@@ -79,11 +101,13 @@ export function renderTradeoffPanel(root: HTMLElement): void {
   const stop = h('button', { type: 'button', class: 'btn btn-ghost', id: 'to-stop', disabled: true }, 'Stop');
   const out = h('div', { id: 'to-out', role: 'status', 'aria-live': 'polite' });
   const info = h('p', { class: 'help', id: 'to-info' });
+  const storage = h('div', { id: 'to-storage-box' });
   let handle: RunHandle | null = null;
 
   function describe(): void {
     const mm = Number(m.value);
     const sp = shareProbability(Number(P.value), mm);
+    storage.replaceChildren(storageTable(storageCompare(mm, Number(P.value), BigInt(P_FIELD), KEY_BITS)));
     info.textContent = `Random rings of ${mm} keys from ${Number(P.value).toLocaleString('en-US')} (two rings share a key with probability ${sp.reason === 'pigeonhole' ? '1' : pct(sp.p)}) against Blom with λ = ${mm - 1} over F_p, p = 2^31 − 1 (${mm} numbers per node). ${N} nodes; every pair is a potential link.`;
     if (out.childElementCount) out.replaceChildren(h('p', { class: 'callout callout-caveat evidence-retired' }, 'The settings changed, so the run shown before was retired. Press Run both schemes.'));
   }
@@ -166,9 +190,12 @@ export function renderTradeoffPanel(root: HTMLElement): void {
     ),
     h('div', { class: 'controls' }, control('to-m', 'Memory per node', selectWrap(m)), control('to-P', 'Random-ring pool', selectWrap(P))),
     info,
+    storage,
+    Object.assign(note('caveat', h('strong', {}, 'Equal slots are not equal memory. '), `The comparison gives both schemes the same number of secret values. In bytes they differ: here a Blom slot is a 31-bit field element and a ring slot a ${KEY_BITS}-bit key (an assumed length; Eschenauer and Gligor size their own memory example with 64-bit keys). Blom’s link keys are then 31 bits, which is a teaching size, not a secure one; matching ${KEY_BITS}-bit keys needs a field of at least ${KEY_BITS} bits and the same bytes per slot. Rings also store and broadcast key identifiers. Equal counts do not mean equal energy, computation or assurance either.`), { id: 'to-storage-note' }),
     h('div', { class: 'action-row' }, run, stop),
     out,
-    note('info', `Memory is counted in slots: a ring key or a Blom field element each take one. Random-ring points are means over ${DEPLOYMENTS} independent deployments with a Student-t interval across them; Blom is one network, because its outcome is fixed by the count of captured nodes.`),
+    note('info', `Memory is counted in slots: a ring key or a Blom field element each take one (the table above gives bytes). Random-ring points are means over ${DEPLOYMENTS} independent deployments with a Student-t interval across them; Blom is one network, because its outcome is fixed by the count of captured nodes.`),
+    Object.assign(note('info', h('strong', {}, 'Assumptions behind the ring curve. '), `Link key: the shared key with the smallest identifier — another rule (hashing all shared keys, say) gives a different curve. Capture: nodes are picked up uniformly at random, independently of which links exist; an attacker who chooses nodes is not modelled. Measured points are observed links in ${DEPLOYMENTS} deployments of ${N} nodes where every pair is a potential link; links in one deployment share rings and are not independent, so the interval is taken across deployments. The dashed formula is the chance that one fixed pool key lies in some captured ring; it treats links as independent and is an estimate, not the measurement.`), { id: 'to-assumptions' }),
     threatModel({
       attacker: 'Captures x nodes chosen at random and reads their memory.',
       access: 'Captured memory and public identifiers.',

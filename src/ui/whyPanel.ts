@@ -1,5 +1,5 @@
 import { captureApprox, shareProbability } from '../eg/pool';
-import { control, h, panelIntro, pct, select, selectWrap, threatModel } from './dom';
+import { control, h, note, panelIntro, pct, select, selectWrap, threatModel } from './dom';
 
 const NS_ = [100, 1000, 10_000];
 const P = 10_000;
@@ -38,9 +38,10 @@ export function renderWhyPanel(root: HTMLElement): void {
   root.replaceChildren(
     panelIntro(
       'Why predistribute?',
-      'A sensor network is hundreds or thousands of small battery-powered radios scattered over a field, a building or a battlefield. They need to talk to their neighbours privately — but they are too weak for the public-key handshakes a laptop uses, and nobody knows before they land which nodes will end up next to which.',
+      'A sensor network is hundreds or thousands of small battery-powered radios scattered over a field, a building or a battlefield. They need to talk to their neighbours privately. Eschenauer and Gligor (2002) judged typical public-key cryptosystems impractical for the nodes of their day, citing the energy a single 1024-bit RSA operation cost on a mid-range processor — and nobody knows before the nodes land which will end up next to which.',
       'So the keys are loaded before deployment. That is the whole problem this lab is about: what to load into each node, so that neighbours can find a shared key and an attacker who picks one up off the ground — capture, it is called — learns as little as possible about everyone else.',
     ),
+    Object.assign(note('info', h('strong', {}, 'Then and now. '), 'Those papers are historical, resource-constrained designs. Elliptic-curve key exchange has since become practical on many small microcontrollers, and authenticated key-exchange protocols designed for constrained devices exist; where a node can afford the computation, the messages and a way to authenticate public keys, an authenticated key exchange gives each link its own fresh key, so capturing one node no longer exposes links between other nodes, the effect this lab measures. Predistribution still fits where it cannot: the smallest devices, tight energy per message, or no certificate infrastructure in the field.'), { id: 'why-then-now' }),
     h('div', { class: 'controls' }, control('why-n', 'Network size', selectWrap(n))),
     out,
     threatModel({

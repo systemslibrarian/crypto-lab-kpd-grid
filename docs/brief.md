@@ -233,3 +233,6 @@ lab is live, the catalog session should rerun the Master Catalog lab match so th
 Key Predistribution Grid" papers move to this lab.
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+
+*Amended 2027-01-01 (outside review K3): the page no longer says sensors cannot do public-key handshakes. It frames the 2002–2003 papers as historical resource-constrained designs (Eschenauer–Gligor §1 judged typical public-key cryptosystems impractical for the nodes of their day), and notes when a modern authenticated key exchange may be feasible. See docs/review-2027-01-01.md.*

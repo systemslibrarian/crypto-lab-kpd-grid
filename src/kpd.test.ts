@@ -6,6 +6,7 @@ import { componentSizes, deploy, exposure } from './eg/network';
 import { allKeys, checkParams, DUPLICATE_IDS, fromMatrix, ID_RANGE, isSymmetric, LAMBDA_RANGE, MATRIX_SHAPE, nodeKey, NOT_PRIME, randomSymmetric, setupBlom, TOO_FEW_IDS, vandermonde, vandermondeDet } from './blom/blom';
 import { attack, solveD, verifyWitness } from './blom/attack';
 import { cpsRun, measureSharing, tradeoff } from './stats/experiments';
+import { storageCompare } from './stats/storage';
 import { dot, isPrime, matInv, matMul, mod } from './field';
 import { seededBytes } from './testing/seeded';
 
@@ -242,3 +243,23 @@ describe('Trade-off at equal memory (seeded, exhibit 05)', () => {
     expect(r.points[0].egFormula).toBe(0);
   });
 });
+
+// Review K1 (2027-01-01): equal slots compared in bits and bytes, with public data apart.
+describe('review K1: storage in bits and bytes', () => {
+  it('review K1: 50 slots, pool 10,000, p = 2^31 − 1, 128-bit pool keys — hand-computed sizes', () => {
+    const s = storageCompare(50, 10_000, 2n ** 31n - 1n, 128);
+    // 9 999 < 2^14 = 16 384, so a key identifier takes 14 bits; p − 1 = 2^31 − 2 takes 31 bits.
+    expect([s.egIdBits, s.blomElementBits]).toEqual([14, 31]);
+    expect(s.egSecretBits).toBe(6400); // 50 × 128 = 800 bytes
+    expect(s.egDiscoveryBits).toBe(700); // 50 × 14
+    expect(s.blomSecretBits).toBe(1550); // 50 × 31, 194 bytes packed
+    expect(s.blomPublicBits).toBe(31);
+    expect([s.egLinkKeyBits, s.blomLinkKeyBits]).toEqual([128, 31]);
+    expect(s.blomSecretBitsAtKeyLength).toBe(6400); // a 128-bit field: the same 800 bytes as the ring
+    expect([s.egComparisons, s.blomMultiplications]).toEqual([99, 49]);
+    const small = storageCompare(20, 1000, 2n ** 31n - 1n, 128);
+    expect(small.egIdBits).toBe(10); // 999 < 1024
+    expect([small.egDiscoveryBits, small.blomSecretBits]).toEqual([200, 620]);
+  });
+});
+
