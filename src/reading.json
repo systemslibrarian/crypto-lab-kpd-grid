@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Random key rings",
+    "citation": "Laurent Eschenauer and Virgil D. Gligor, “A Key-Management Scheme for Distributed Sensor Networks,” Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002), pp. 41–47.",
+    "doi": "10.1145/586110.586117",
+    "catalogId": "CL10240",
+    "checkedUtc": "2026-12-31",
+    "note": "Why predistribute: The case for loading keys before deployment: one network-wide key is lost with any captured node, and a distinct key for every pair needs memory for n − 1 keys in each node. A random ring of k keys from a large pool sits between the two. Rings and neighbours: The scheme as the exhibit runs it: rings drawn without replacement from a pool of P keys, shared-key discovery between neighbours, and the probability that two rings share a key, derived exactly in the paper’s appendix. The paper’s worked sentence says 75 keys from 10,000 give a probability of one half; the exact formula gives less than that, and the exhibit prints both. Node capture: Capture of an unshielded node reveals its whole ring, and with it every link elsewhere whose key is in that ring; the paper observes this in simulation rather than proving a bound. Challenge: Key identifiers are exchanged in the clear during shared-key discovery, so an attacker always knows which key protects a link and needs only to hold it."
+  },
+  {
+    "label": "Blom’s threshold scheme",
+    "citation": "Rolf Blom, “An Optimal Class of Symmetric Key Generation Systems,” Advances in Cryptology — EUROCRYPT ’84, LNCS 209, Springer, 1985, pp. 335–338.",
+    "doi": "10.1007/3-540-39757-4_22",
+    "catalogId": "CL10245",
+    "checkedUtc": "2026-12-31",
+    "note": "Why predistribute: The other answer: each node stores a short column of a secret symmetric matrix and computes a key for any partner, with memory that the paper states is the least possible for its threshold. Blom’s threshold: The construction: a public generator matrix whose every set of threshold-many columns is independent, a secret symmetric matrix, and a key for users i and j in row i, column j of a symmetric product. Fewer than the threshold of cooperating users learn nothing about other keys; that many learn all of them. Challenge: Threshold-many captured users determine every key, and one fewer determine none: the two Blom exercises are exactly that statement."
+  },
+  {
+    "label": "Resilience to capture",
+    "citation": "Haowen Chan, A. Perrig and D. Song, “Random Key Predistribution Schemes for Sensor Networks,” 2003 IEEE Symposium on Security and Privacy, pp. 197–213.",
+    "doi": "10.1109/SECPRI.2003.1199337",
+    "catalogId": "CL19010",
+    "checkedUtc": "2026-12-31",
+    "note": "Node capture: The measure the exhibit uses: the fraction of links between uncaptured nodes that the captured keys decrypt, for the basic scheme one minus the chance that a given key escaped every captured ring. The exhibit re-derives their Figure 2a value for 50 captures from the caption’s ring size and connection probability. The trade-off: Random key schemes reveal a fixed fraction of the network for a fixed number of captured nodes, whatever the network’s size, which is why the curve here depends on the number captured and not on n."
+  },
+  {
+    "label": "Blom for sensor networks",
+    "citation": "Wenliang Du, Jing Deng, Yunghsiang S. Han and Pramod K. Varshney, “A Pairwise Key Pre-distribution Scheme for Wireless Sensor Networks,” Proceedings of the 10th ACM Conference on Computer and Communications Security (CCS 2003), pp. 42–51.",
+    "doi": "10.1145/948109.948118",
+    "catalogId": "CL10314",
+    "checkedUtc": "2026-12-31",
+    "note": "Blom’s threshold: Blom’s scheme in the form used here: Vandermonde columns (1, s, s², …) generated from a node’s identifier, each node storing one row of the product with the secret matrix, and the name for the threshold behaviour — secure up to λ captured nodes, all keys exposed beyond. The trade-off: The comparison the exhibit draws: Blom’s scheme is perfect until its threshold and then fails completely, while random key rings degrade gradually; the paper’s multiple-space scheme is built to combine the two."
+  }
+]

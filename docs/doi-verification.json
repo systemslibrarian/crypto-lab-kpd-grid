@@ -1,0 +1,84 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex and Crossref with the cited title, authors (as Crossref records them), year and pages. All four are in the owner's Master Catalog (Chan–Perrig–Song, listed in the brief as an intake paper, is now CL19010). EP2008-0412 (Martin, Paterson and Stinson, group deployment) was checked (doi:10.1145/1824766.1824767, ACM TOSN 7(2), 2010) but is not cited: the lab does not build group deployment.",
+  "records": [
+    {
+      "doi": "10.1145/586110.586117",
+      "title": "A key-management scheme for distributed sensor networks",
+      "authors": [
+        "Laurent Eschenauer",
+        "Virgil D. Gligor"
+      ],
+      "year": 2002,
+      "openalexId": "W2116269350",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS); Crossref container: Proceedings of the 9th ACM conference on Computer and communications security",
+      "pages": "41-47",
+      "catalogId": "CL10240",
+      "catalogNote": "In the Master Catalog as CL10240; the owner’s Drive copy was read.",
+      "sectionsRead": "§2.1 (key distribution), §2.4, §3.1 and the p formula, §4.2 (unshielded nodes)",
+      "citation": "Laurent Eschenauer and Virgil D. Gligor, “A Key-Management Scheme for Distributed Sensor Networks,” Proceedings of the 9th ACM Conference on Computer and Communications Security (CCS 2002), pp. 41–47.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/586110.586117",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/586110.586117",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-39757-4_22",
+      "title": "An Optimal Class of Symmetric Key Generation Systems",
+      "authors": [
+        "Rolf Blom"
+      ],
+      "year": 1985,
+      "openalexId": "W1822822445",
+      "venue": "Advances in Cryptology — EUROCRYPT ’84, LNCS 209 (OpenAlex records the Springer eBook year 2007; the volume page printed in the owner’s copy reads 1985)",
+      "pages": "335-338",
+      "catalogId": "CL10245",
+      "catalogNote": "In the Master Catalog as CL10245; the owner’s Drive copy was read.",
+      "sectionsRead": "The whole paper (4 pages): MDS-code construction, K = (DG)ᵀG, the cooperation argument",
+      "citation": "Rolf Blom, “An Optimal Class of Symmetric Key Generation Systems,” Advances in Cryptology — EUROCRYPT ’84, LNCS 209, Springer, 1985, pp. 335–338.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-39757-4_22",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39757-4_22",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/SECPRI.2003.1199337",
+      "title": "Random key predistribution schemes for sensor networks",
+      "authors": [
+        "Haowen Chan",
+        "A. Perrig",
+        "D. Song"
+      ],
+      "year": 2003,
+      "openalexId": "W2117984332",
+      "venue": "2003 IEEE Symposium on Security and Privacy (Crossref container title)",
+      "pages": "197-213",
+      "catalogId": "CL19010",
+      "catalogNote": "In the Master Catalog as CL19010; the owner’s Drive copy was read.",
+      "sectionsRead": "§5.2.1 (resilience against node capture, Figure 2a and its caption), §5.2.2",
+      "citation": "Haowen Chan, A. Perrig and D. Song, “Random Key Predistribution Schemes for Sensor Networks,” 2003 IEEE Symposium on Security and Privacy, pp. 197–213.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SECPRI.2003.1199337",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SECPRI.2003.1199337",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/948109.948118",
+      "title": "A pairwise key pre-distribution scheme for wireless sensor networks",
+      "authors": [
+        "Wenliang Du",
+        "Jing Deng",
+        "Yunghsiang S. Han",
+        "Pramod K. Varshney"
+      ],
+      "year": 2003,
+      "openalexId": "W2117781301",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS); Crossref container: Proceedings of the 10th ACM conference on Computer and communications security",
+      "pages": "42-51",
+      "catalogId": "CL10314",
+      "catalogNote": "In the Master Catalog as CL10314; the owner’s Drive copy was read.",
+      "sectionsRead": "§1 (λ-secure property), §2 (Blom background and the Vandermonde G)",
+      "citation": "Wenliang Du, Jing Deng, Yunghsiang S. Han and Pramod K. Varshney, “A Pairwise Key Pre-distribution Scheme for Wireless Sensor Networks,” Proceedings of the 10th ACM Conference on Computer and Communications Security (CCS 2003), pp. 42–51.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/948109.948118",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/948109.948118",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}
