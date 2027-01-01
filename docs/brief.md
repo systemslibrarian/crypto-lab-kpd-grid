@@ -236,3 +236,5 @@ Key Predistribution Grid" papers move to this lab.
 
 
 *Amended 2027-01-01 (outside review K3): the page no longer says sensors cannot do public-key handshakes. It frames the 2002–2003 papers as historical resource-constrained designs (Eschenauer–Gligor §1 judged typical public-key cryptosystems impractical for the nodes of their day), and notes when a modern authenticated key exchange may be feasible. See docs/review-2027-01-01.md.*
+
+*Amended again 2027-01-01 (follow-up of K3): the modern-feasibility sentence now cites Gura, Patel, Wander, Eberle and Shantz, CHES 2004 (doi:10.1007/978-3-540-28632-5_9, Master Catalog CL13838) and says only what it measured.*

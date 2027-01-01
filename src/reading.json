@@ -30,5 +30,13 @@
     "catalogId": "CL10314",
     "checkedUtc": "2026-12-31",
     "note": "Blom’s threshold: Blom’s scheme in the form used here: Vandermonde columns (1, s, s², …) generated from a node’s identifier, each node storing one row of the product with the secret matrix, and the name for the threshold behaviour — secure up to λ captured nodes, all keys exposed beyond. The trade-off: The comparison the exhibit draws: Blom’s scheme is perfect until its threshold and then fails completely, while random key rings degrade gradually; the paper’s multiple-space scheme is built to combine the two."
+  },
+  {
+    "label": "Elliptic curves on 8-bit processors",
+    "citation": "Nils Gura, Arun Patel, Arvinderpal Wander, Hans Eberle and Sheueling Chang Shantz, “Comparing Elliptic Curve Cryptography and RSA on 8-bit CPUs,” CHES 2004, LNCS 3156, pp. 119–132.",
+    "doi": "10.1007/978-3-540-28632-5_9",
+    "catalogId": "CL13838",
+    "checkedUtc": "2027-01-01",
+    "note": "Why predistribute: The “then and now” note’s figure: on an 8-bit Atmel ATmega128 at 8 MHz, a processor used on the Crossbow sensor motes, one secp160r1 point multiplication took 0.81 s, with 282 bytes of data memory and no cryptographic coprocessor; an RSA-1024 private-key operation took 10.99 s. Two 8-bit processors were measured, in 2004; the paper times the arithmetic, not a whole authenticated key exchange."
   }
 ]

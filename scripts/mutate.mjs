@@ -181,6 +181,13 @@ export const MUTATIONS = [
     owner: CLAIM('review K3: the motivation is historical'),
   },
   {
+    id: 'M23', what: 'review K3 follow-up: the then-and-now sentence loses its citation',
+    file: 'src/ui/whyPanel.ts',
+    anchor: 'Two years after Eschenauer and Gligor, Gura and colleagues (CHES 2004) timed',
+    replace: 'Two years after Eschenauer and Gligor, researchers timed',
+    owner: CLAIM('review K3 follow-up: the modern-feasibility sentence'),
+  },
+  {
     id: 'M18', what: 'gate bite: muted text token darkened below 4.5:1',
     file: 'src/style.css',
     anchor: '--text-dim: #b3bdc8;',

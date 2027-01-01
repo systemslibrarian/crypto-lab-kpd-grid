@@ -15,7 +15,7 @@ const generatedSection = page.slice(
   page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
   page.indexOf('<!-- END GENERATED FURTHER READING -->'),
 );
-const expectedDois = ['10.1145/586110.586117', '10.1007/3-540-39757-4_22', '10.1109/SECPRI.2003.1199337', '10.1145/948109.948118'];
+const expectedDois = ['10.1145/586110.586117', '10.1007/3-540-39757-4_22', '10.1109/SECPRI.2003.1199337', '10.1145/948109.948118', '10.1007/978-3-540-28632-5_9'];
 const markerOf = (link: { doi?: string | null; url?: string; officialSource?: string }): string =>
   link.doi ? `doi:${link.doi}` : (link.url ?? link.officialSource)!;
 

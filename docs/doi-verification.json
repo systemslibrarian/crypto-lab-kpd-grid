@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-31",
-  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex and Crossref with the cited title, authors (as Crossref records them), year and pages. All four are in the owner's Master Catalog (Chan–Perrig–Song, listed in the brief as an intake paper, is now CL19010). EP2008-0412 (Martin, Paterson and Stinson, group deployment) was checked (doi:10.1145/1824766.1824767, ACM TOSN 7(2), 2010) but is not cited: the lab does not build group deployment.",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex and Crossref with the cited title, authors (as Crossref records them), year and pages. All four are in the owner's Master Catalog (Chan–Perrig–Song, listed in the brief as an intake paper, is now CL19010). EP2008-0412 (Martin, Paterson and Stinson, group deployment) was checked (doi:10.1145/1824766.1824767, ACM TOSN 7(2), 2010) but is not cited: the lab does not build group deployment. Added 2027-01-01: Gura et al., CHES 2004 (CL13838), the source of the “then and now” note’s figure; OpenAlex and Crossref agree on title, five authors in order, year and pages 119–132.",
   "records": [
     {
       "doi": "10.1145/586110.586117",
@@ -79,6 +79,28 @@
       "metadataSource": "https://api.openalex.org/works/doi:10.1145/948109.948118",
       "crossrefSource": "https://api.crossref.org/works/10.1145/948109.948118",
       "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-540-28632-5_9",
+      "title": "Comparing Elliptic Curve Cryptography and RSA on 8-bit CPUs",
+      "authors": [
+        "Nils Gura",
+        "Arun Patel",
+        "Arvinderpal Wander",
+        "Hans Eberle",
+        "Sheueling Chang Shantz"
+      ],
+      "year": 2004,
+      "openalexId": "W1567573409",
+      "venue": "CHES 2004, Lecture Notes in Computer Science 3156 (Springer Berlin Heidelberg); Crossref container: Cryptographic Hardware and Embedded Systems - CHES 2004",
+      "pages": "119-132",
+      "catalogId": "CL13838",
+      "catalogNote": "In the Master Catalog as CL13838; the owner’s Drive copy was read.",
+      "sectionsRead": "Abstract, §1, §4 (the ATmega128 platform and the results table: secp160r1 0.81 s, 282 bytes data memory; RSA-1024 public-key 0.43 s, private-key with CRT 10.99 s), §6 Conclusions",
+      "citation": "Nils Gura, Arun Patel, Arvinderpal Wander, Hans Eberle and Sheueling Chang Shantz, “Comparing Elliptic Curve Cryptography and RSA on 8-bit CPUs,” CHES 2004, LNCS 3156, pp. 119–132.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-28632-5_9",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-28632-5_9",
+      "checkedUtc": "2027-01-01"
     }
   ]
 }

@@ -128,21 +128,24 @@ test.describe('displayed claims', () => {
     await boot(page, 'dark');
     await openTab(page, /Node capture/);
     for (const id of [0, 1, 2, 3, 4, 5, 6, 7]) await page.locator(`#cp-node-${id}`).click();
-    type Raw = { P: number; k: number; captured: number[]; rings: number[][]; pairs: { a: number; b: number; linkKey: number | null }[]; links: number; exposed: number };
+    type Raw = { P: number; k: number; captured: number[]; rings: number[][]; pairs: { a: number; b: number; linkKey: number | null }[]; links: number; exposed: number; exposedPairs: [number, number][] };
     const d = await raw<Raw>(page, 'cp-raw');
     expect(d.captured).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
     const keys = new Set(d.captured.flatMap((i) => d.rings[i]));
     let links = 0;
     let exposed = 0;
+    const exposedPairs: string[] = [];
     for (const pr of d.pairs) {
       const inB = new Set(d.rings[pr.b]);
       const common = d.rings[pr.a].filter((x) => inB.has(x));
       if (!common.length || d.captured.includes(pr.a) || d.captured.includes(pr.b)) continue;
       links++;
-      if (keys.has(Math.min(...common))) exposed++;
+      if (keys.has(Math.min(...common))) { exposed++; exposedPairs.push(`${pr.a}-${pr.b}`); }
     }
     expect(d.links).toBe(links);
     expect(d.exposed).toBe(exposed);
+    // Which links, not just how many: a count can agree by chance (mutation M04 once survived that way).
+    expect(d.exposedPairs.map(([a, b]) => `${a}-${b}`).sort()).toEqual(exposedPairs.sort());
     await expect(page.locator('#cp-stats [data-field="links"]')).toHaveText(String(links));
     await expect(page.locator('#cp-stats [data-field="exposed"]')).toContainText(`${exposed} (`);
     await expect(page.locator('#cp-stats [data-field="keys"]')).toHaveText(`${keys.size} of ${d.P}`);
@@ -346,6 +349,30 @@ test.describe('displayed claims', () => {
     await expect(a).toContainText('the shared key with the smallest identifier');
     await expect(a).toContainText('uniformly at random, independently of which links exist');
     await expect(a).toContainText('links in one deployment share rings and are not independent');
+  });
+
+  test('review K3 follow-up: the modern-feasibility sentence states only what Gura et al. measured, and cites them in Further reading', async ({ page }) => {
+    await boot(page, 'dark');
+    const note = page.locator('#why-then-now');
+    await expect(note).toBeVisible();
+    // The old, unsourced wording is gone.
+    await expect(note).not.toContainText('has since become practical on many small microcontrollers');
+    await expect(note).not.toContainText('protocols designed for constrained devices exist');
+    // The sentence: who, where, what was timed, the figure, the processor and clock, no hardware help.
+    await expect(note).toContainText('Gura and colleagues (CHES 2004) timed one 160-bit elliptic-curve point multiplication');
+    await expect(note).toContainText('at 0.81 s on an 8-bit Atmel ATmega128 running at 8 MHz');
+    await expect(note).toContainText('with no cryptographic hardware');
+    // One short quotation from the source (11 words).
+    const quoted = (await note.textContent())!.match(/“([^”]+)”/g) ?? [];
+    expect(quoted).toEqual(['“Public-key cryptography is viable on small devices without hardware acceleration.”']);
+    expect(quoted[0]!.split(/\s+/).length).toBeLessThan(15);
+    // The citation: the paper is in Further reading under its DOI, and its note carries the same figure.
+    const link = page.locator('#further-reading a[href="https://doi.org/10.1007/978-3-540-28632-5_9"]');
+    await expect(link).toHaveCount(1);
+    const item = page.locator('#further-reading li', { has: page.locator('a[href="https://doi.org/10.1007/978-3-540-28632-5_9"]') });
+    await expect(item).toContainText('Comparing Elliptic Curve Cryptography and RSA on 8-bit CPUs');
+    await expect(item).toContainText('CHES 2004, LNCS 3156, pp. 119–132');
+    await expect(item).toContainText('one secp160r1 point multiplication took 0.81 s');
   });
 
   test('review K3: the motivation is historical, not absolute; the Blom witness states its assumptions', async ({ page }) => {

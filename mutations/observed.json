@@ -1,9 +1,9 @@
 {
-  "ranAt": "2027-01-01T17:38:13.899Z",
-  "baselineBundle": "c80b9e62d0bb4677f5aca04af65740e7",
+  "ranAt": "2027-01-01T20:53:27.902Z",
+  "baselineBundle": "e1cebd9d9f42c539d89c9048aeacf494",
   "restoredBundleMatches": true,
-  "killed": 22,
-  "total": 22,
+  "killed": 23,
+  "total": 23,
   "records": [
     {
       "id": "M01",
@@ -47,7 +47,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (1.2s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (899ms)"
     },
     {
       "id": "M05",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:98:3 › displayed claims › a deployment: neighbours, shared keys and link keys re-derived from the raw positions and rings (793ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:98:3 › displayed claims › a deployment: neighbours, shared keys and link keys re-derived from the raw positions and rings (620ms)"
     },
     {
       "id": "M06",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:67:3 › displayed claims › the shared-key formula: re-derived from exact binomials; pigeonhole and a refused ring named; a measurement retired by a real change only (723ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:67:3 › displayed claims › the shared-key formula: re-derived from exact binomials; pigeonhole and a refused ring named; a measurement retired by a real change only (543ms)"
     },
     {
       "id": "M07",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:229:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:202:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (808ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:205:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (661ms)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:202:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:205:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (5.6s)"
     },
     {
       "id": "M11",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (6.0s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (5.8s)"
     },
     {
       "id": "M13",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:229:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
     },
     {
       "id": "M14",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:229:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:282:3 › displayed claims › the trade-off: Blom exposes nothing up to λ and everything after; the ring formula and link counts re-derived (1.5m)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:285:3 › displayed claims › the trade-off: Blom exposes nothing up to λ and everything after; the ring formula and link counts re-derived (1.5m)"
     },
     {
       "id": "M16",
@@ -201,7 +201,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:307:3 › displayed claims › review K1: equal slots reported in bits and bytes, recomputed here, with public identifiers apart and the limits of \"equal memory\" stated (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:310:3 › displayed claims › review K1: equal slots reported in bits and bytes, recomputed here, with public identifiers apart and the limits of \"equal memory\" stated (5.5s)"
     },
     {
       "id": "M20",
@@ -223,7 +223,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:334:3 › displayed claims › review K2: sharing probability, secure-link fraction and connectivity are named apart; the link-key rule and capture assumptions sit beside the curve (5.9s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:337:3 › displayed claims › review K2: sharing probability, secure-link fraction and connectivity are named apart; the link-key rule and capture assumptions sit beside the curve (5.8s)"
     },
     {
       "id": "M22",
@@ -234,7 +234,18 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:351:3 › displayed claims › review K3: the motivation is historical, not absolute; the Blom witness states its assumptions (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:378:3 › displayed claims › review K3: the motivation is historical, not absolute; the Blom witness states its assumptions (5.6s)"
+    },
+    {
+      "id": "M23",
+      "what": "review K3 follow-up: the then-and-now sentence loses its citation",
+      "file": "src/ui/whyPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review K3 follow-up: the modern-feasibility sentence\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:354:3 › displayed claims › review K3 follow-up: the modern-feasibility sentence states only what Gura et al. measured, and cites them in Further reading (5.4s)"
     },
     {
       "id": "M18",
@@ -245,7 +256,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (1.8s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (1.5s)"
     }
   ]
 }

@@ -31,11 +31,13 @@ const EG = '10.1145/586110.586117';
 const BLOM = '10.1007/3-540-39757-4_22';
 const CPS = '10.1109/SECPRI.2003.1199337';
 const DU = '10.1145/948109.948118';
+const GURA = '10.1007/978-3-540-28632-5_9';
 const SHORT_NAMES: Readonly<Record<string, string>> = {
   [EG]: 'Eschenauer and Gligor (ACM CCS 2002)',
   [BLOM]: 'Blom (EUROCRYPT 1984)',
   [CPS]: 'Chan, Perrig and Song (IEEE S&P 2003)',
   [DU]: 'Du, Deng, Han and Varshney (ACM CCS 2003)',
+  [GURA]: 'Gura, Patel, Wander, Eberle and Shantz (CHES 2004)',
 };
 
 const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
@@ -60,6 +62,7 @@ export const EXHIBIT_NOTES = {
   'panel-why': [
     { paper: EG, why: 'The case for loading keys before deployment: one network-wide key is lost with any captured node, and a distinct key for every pair needs memory for n − 1 keys in each node. A random ring of k keys from a large pool sits between the two.' },
     { paper: BLOM, why: 'The other answer: each node stores a short column of a secret symmetric matrix and computes a key for any partner, with memory that the paper states is the least possible for its threshold.' },
+    { paper: GURA, why: 'The “then and now” note’s figure: on an 8-bit Atmel ATmega128 at 8 MHz, a processor used on the Crossbow sensor motes, one secp160r1 point multiplication took 0.81 s, with 282 bytes of data memory and no cryptographic coprocessor; an RSA-1024 private-key operation took 10.99 s. Two 8-bit processors were measured, in 2004; the paper times the arithmetic, not a whole authenticated key exchange.' },
   ],
   'panel-deploy': [
     { paper: EG, why: 'The scheme as the exhibit runs it: rings drawn without replacement from a pool of P keys, shared-key discovery between neighbours, and the probability that two rings share a key, derived exactly in the paper’s appendix. The paper’s worked sentence says 75 keys from 10,000 give a probability of one half; the exact formula gives less than that, and the exhibit prints both.' },

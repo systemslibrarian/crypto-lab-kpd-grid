@@ -72,4 +72,5 @@ suite replays the same games through its own implementation.
 - **Random key rings.** Eschenauer and Gligor, “A Key-Management Scheme for Distributed Sensor Networks,” ACM CCS 2002. [doi:10.1145/586110.586117](https://doi.org/10.1145/586110.586117)
 - **Resilience to capture.** Chan, Perrig and Song, “Random Key Predistribution Schemes for Sensor Networks,” IEEE S&P 2003. [doi:10.1109/SECPRI.2003.1199337](https://doi.org/10.1109/SECPRI.2003.1199337)
 - **Blom for sensor networks.** Du, Deng, Han and Varshney, “A Pairwise Key Pre-distribution Scheme for Wireless Sensor Networks,” ACM CCS 2003. [doi:10.1145/948109.948118](https://doi.org/10.1145/948109.948118)
+- **Elliptic curves on 8-bit processors.** Gura, Patel, Wander, Eberle and Shantz, “Comparing Elliptic Curve Cryptography and RSA on 8-bit CPUs,” CHES 2004, LNCS 3156. [doi:10.1007/978-3-540-28632-5_9](https://doi.org/10.1007/978-3-540-28632-5_9)
 - **Blom’s threshold scheme.** Blom, “An Optimal Class of Symmetric Key Generation Systems,” EUROCRYPT ’84, LNCS 209, 1985. [doi:10.1007/3-540-39757-4_22](https://doi.org/10.1007/3-540-39757-4_22)
