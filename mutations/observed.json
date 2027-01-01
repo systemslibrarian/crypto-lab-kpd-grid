@@ -1,0 +1,207 @@
+{
+  "ranAt": "2027-01-01T11:29:31.278Z",
+  "baselineBundle": "8900147a36dea7e22fe5398cc72484ea",
+  "restoredBundleMatches": true,
+  "killed": 18,
+  "total": 18,
+  "records": [
+    {
+      "id": "M01",
+      "what": "brief E1: D not symmetric (the authority mirrors the upper triangle wrongly)",
+      "file": "src/blom/blom.ts",
+      "owner": "npx vitest run -t \"every pair computes the same key at both ends, for random symmetric D\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Blom: keys (source KAT, brief B) > every pair computes the same key at both ends, for random symmetric D"
+    },
+    {
+      "id": "M02",
+      "what": "brief E2: the Vandermonde column starts at s^1",
+      "file": "src/blom/blom.ts",
+      "owner": "npx vitest run -t \"p = 257, λ = 2, the brief’s D: K\\\\(5, 9\\\\) = K\\\\(9, 5\\\\) = 74\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Blom: keys (source KAT, brief B) > p = 257, λ = 2, the brief’s D: K(5, 9) = K(9, 5) = 74 and K(17, 33) = 255"
+    },
+    {
+      "id": "M03",
+      "what": "brief E3: rings sampled with replacement",
+      "file": "src/eg/pool.ts",
+      "owner": "npx vitest run -t \"a ring is k DISTINCT keys from \\\\[0, P\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Eschenauer–Gligor: rings, link keys, a deployment > a ring is k DISTINCT keys from [0, P), sorted (sampling without replacement)"
+    },
+    {
+      "id": "M04",
+      "what": "brief E4: exposure counted from the formula instead of keys (shown on the page)",
+      "file": "src/eg/network.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"node capture: exposure recounted key by key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (829ms)"
+    },
+    {
+      "id": "M05",
+      "what": "the link key is the largest shared key, not the smallest the page states",
+      "file": "src/eg/pool.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"a deployment: neighbours, shared keys and link keys re-derived\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:98:3 › displayed claims › a deployment: neighbours, shared keys and link keys re-derived from the raw positions and rings (603ms)"
+    },
+    {
+      "id": "M06",
+      "what": "the shared-key formula off by one in the combination ratio (shown on the page)",
+      "file": "src/eg/pool.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the shared-key formula: re-derived from exact binomials\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:67:3 › displayed claims › the shared-key formula: re-derived from exact binomials; pigeonhole and a refused ring named; a measurement retired by a real change only (530ms)"
+    },
+    {
+      "id": "M07",
+      "what": "the pigeonhole case dropped: 2k > P goes to the product formula",
+      "file": "src/eg/pool.ts",
+      "owner": "npx vitest run -t \"brief D2: 2k > P is certain by pigeonhole\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Eschenauer–Gligor: the shared-key probability (source KATs) > brief D2: 2k > P is certain by pigeonhole — p(100, 60) = 1 exactly, with the reason"
+    },
+    {
+      "id": "M08",
+      "what": "D solved as V⁻¹·G instead of G·V⁻¹ (the λ + 1 attack, shown on the page)",
+      "file": "src/blom/attack.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: λ \\\\+ 1 captures pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
+    },
+    {
+      "id": "M09",
+      "what": "the attack claims to solve D from only λ captures",
+      "file": "src/blom/attack.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"Blom at λ: every witness checked outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:202:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (629ms)"
+    },
+    {
+      "id": "M10",
+      "what": "the witness ignores one captured column (Δ would change what a captured node stores)",
+      "file": "src/blom/attack.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"Blom at λ: every witness checked outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:202:3 › displayed claims › Blom at λ: every witness checked outside the page — D + Δ keeps each captured column and moves the key (5.6s)"
+    },
+    {
+      "id": "M11",
+      "what": "a node computes its key with the public column reversed",
+      "file": "src/blom/blom.ts",
+      "owner": "npx vitest run -t \"p = 257, λ = 2, the brief’s D: K\\\\(5, 9\\\\) = K\\\\(9, 5\\\\) = 74\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Blom: keys (source KAT, brief B) > p = 257, λ = 2, the brief’s D: K(5, 9) = K(9, 5) = 74 and K(17, 33) = 255"
+    },
+    {
+      "id": "M12",
+      "what": "the capture table shows one link too many (display)",
+      "file": "src/ui/capturePanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"node capture: exposure recounted key by key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:127:3 › displayed claims › node capture: exposure recounted key by key from the raw rings; a new deployment retires the captures (6.0s)"
+    },
+    {
+      "id": "M13",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/blomPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: λ \\\\+ 1 captures pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
+    },
+    {
+      "id": "M14",
+      "what": "a check inside the fixture not enforced: the threshold at λ (§4.1d bite, assertion 2)",
+      "file": "src/ui/blomPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: λ \\\\+ 1 captures pass every check\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:226:3 › displayed claims › the negative claim: λ + 1 captures pass every check and expose every key — D solved here by separate code (5.7s)"
+    },
+    {
+      "id": "M15",
+      "what": "the trade-off counts Blom witnesses as exposed links (shown on the page)",
+      "file": "src/stats/experiments.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the trade-off: Blom exposes nothing up to λ\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:282:3 › displayed claims › the trade-off: Blom exposes nothing up to λ and everything after; the ring formula and link counts re-derived (1.5m)"
+    },
+    {
+      "id": "M16",
+      "what": "the capture approximation uses x + 1 captures",
+      "file": "src/eg/pool.ts",
+      "owner": "npx vitest run -t \"brief A: the capture approximation\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Eschenauer–Gligor: the shared-key probability (source KATs) > brief A: the capture approximation 1 − (1 − 75/10,000)^50 = 0.313681"
+    },
+    {
+      "id": "M17",
+      "what": "measured sharing counts disjoint pairs",
+      "file": "src/stats/experiments.ts",
+      "owner": "npx vitest run -t \"property: with 2k > P every pair of fresh rings shares a key\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/kpd.test.ts > Eschenauer–Gligor: rings, link keys, a deployment > property: with 2k > P every pair of fresh rings shares a key (100 of 100)"
+    },
+    {
+      "id": "M18",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (1.4s)"
+    }
+  ]
+}

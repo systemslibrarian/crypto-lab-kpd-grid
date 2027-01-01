@@ -29,4 +29,4 @@ Nothing in the scheme raises an alarm at the (λ + 1)th capture: every check pas
 
 ## Mutations
 
-MUTATION_PLACEHOLDER
+`scripts/mutate.mjs`: 18 of 18 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 10 of 10 killed (`docs/evidence/student-challenge-mutations.json`).
